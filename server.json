@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.myappleknight/elh-studio",
+  "description": "Taiwan pay-per-second AI video & Music Video storyboard planner (MiniMax H3, Seedance 2.5, Kling 2.6, Veo 3) with Taiwan VAT invoice support.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/myappleknight/elh-studio",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.easylifehub.net/studio/mcp"
+    }
+  ]
+}

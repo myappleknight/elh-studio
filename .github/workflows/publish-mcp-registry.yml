@@ -1,0 +1,20 @@
+# 官方 MCP Registry 一鍵發布（沿用 ELH 共用資源 GitHub OIDC 免密鑰標準範本）
+# 發布後 Glama.ai 每小時會自動匯入收錄，使用 GitHub (myappleknight) 登入即可認領。
+name: Publish to MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish
